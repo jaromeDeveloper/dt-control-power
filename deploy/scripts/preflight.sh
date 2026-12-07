@@ -88,6 +88,16 @@ else
       fail "placeholder value remains for ${key}"
     fi
   done
+  metrics_enabled="$(read_env_value DYNATRACE_METRICS_ENABLED)"
+  metrics_uri="$(read_env_value DYNATRACE_METRICS_URI)"
+  metrics_token="$(read_env_value DYNATRACE_METRICS_API_TOKEN)"
+  if [[ "${metrics_enabled,,}" == "true" ]]; then
+    if [[ -z "${metrics_uri}" ]]; then
+      fail "DYNATRACE_METRICS_URI is required when Dynatrace metrics are enabled"
+    elif [[ "${metrics_uri}" != http://localhost:* && -z "${metrics_token}" ]]; then
+      fail "DYNATRACE_METRICS_API_TOKEN is required for a remote Dynatrace metrics endpoint"
+    fi
+  fi
   uploads_path="$(read_env_value UPLOADS_HOST_PATH)"
   if [[ "${uploads_path}" != /* ]]; then
     uploads_path="$(dirname "${COMPOSE_FILE}")/${uploads_path}"

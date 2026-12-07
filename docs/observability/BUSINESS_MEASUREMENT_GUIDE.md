@@ -71,6 +71,14 @@ La dependencia `micrometer-registry-dynatrace` está incluida, pero el exportado
 export DYNATRACE_METRICS_ENABLED=true
 ```
 
+Cuando Spring Boot se ejecuta dentro de Docker, `localhost:14499` pertenece al contenedor y no al host. Configura Metrics API v2 en `deploy/.env` sin versionar el token:
+
+```dotenv
+DYNATRACE_METRICS_ENABLED=true
+DYNATRACE_METRICS_URI=https://<environment-id>.live.dynatrace.com/api/v2/metrics/ingest
+DYNATRACE_METRICS_API_TOKEN=<token-con-scope-metrics.ingest>
+```
+
 Después se reinicia **sólo la aplicación** mediante el procedimiento de despliegue autorizado. No se necesita guardar un token en la aplicación cuando el host usa el canal local de métricas de OneAgent. La clave configurada es:
 
 ```text

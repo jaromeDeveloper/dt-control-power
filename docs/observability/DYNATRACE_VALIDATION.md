@@ -12,6 +12,8 @@ La aplicación no crea `traceId`, spans ni métricas manuales. Esto evita duplic
 
 - `LOGGING_STRUCTURED_FORMAT_CONSOLE`: formato estructurado soportado por Spring Boot; valor por defecto `logstash`.
 - `DYNATRACE_METRICS_ENABLED`: activa el registro Dynatrace de Micrometer; por defecto `false` para ejecución local sin OneAgent.
+- `DYNATRACE_METRICS_URI`: endpoint local de OneAgent o Metrics API v2; en Docker se requiere el endpoint remoto.
+- `DYNATRACE_METRICS_API_TOKEN`: secreto con alcance `metrics.ingest` cuando se utiliza Metrics API v2.
 - La configuración de OneAgent, endpoint Dynatrace, credenciales y tokens pertenece al entorno. No se almacena en este repositorio.
 
 ## Validación controlada en el entorno

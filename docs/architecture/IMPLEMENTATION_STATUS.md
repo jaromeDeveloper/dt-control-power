@@ -11,7 +11,7 @@ Esta matriz contrasta el plano maestro con el repositorio. Se actualiza al cerra
 | I4 Cambio negocio | PARCIAL | Registro real por proceso, edición autorizada con optimistic locking, auditoría transaccional, checkpoints de éxito/fallo, panel React y auditoría paginada | Verificación por compilador y concurrencia real contra PostgreSQL omitidas por indicación del usuario |
 | I5 Áreas y semáforos | PARCIAL | Eventos append-only, idempotencia, secuencia A/B/C, permisos por área, semáforos derivados y operación React | Verificación por compilador, reloj/umbrales y concurrencia real omitida por indicación del usuario |
 | I6 Dashboard | PARCIAL | Conteos reales, resumen de semáforos, diez eventos recientes y polling React cancelable cada 5 s | Verificación por compilador y contraste manual de agregados contra PostgreSQL omitidos por indicación del usuario |
-| I7 Observabilidad | PARCIAL | `requestId` en header/MDC/errores/auditoría, logs JSON y eventos de negocio seguros; guía Dynatrace | Confirmar detección JVM, HTTP/JDBC, ingestión de logs y enriquecimiento de trazas con OneAgent real |
+| I7 Observabilidad | PARCIAL | `requestId` en header/MDC/errores/auditoría, logs JSON, medición de avance persistida, gráfica React y métrica Micrometer posterior al commit; guías Dynatrace | Confirmar detección JVM, HTTP/JDBC, ingestión de logs, exportación de la métrica y enriquecimiento de trazas con OneAgent real |
 | I8 Despliegue | FALTA | — | NGINX, Compose y scripts manuales tras inspeccionar la VM |
 
 ## Decisiones vigentes

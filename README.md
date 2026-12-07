@@ -61,6 +61,8 @@ La carga acepta CSV, TXT, JSON y PDF de hasta 5 MiB. El backend genera el nombre
 
 Cada proceso crea además un registro de negocio sintético. Los roles de escritura pueden actualizar su único campo permitido; el backend aplica bloqueo optimista y guarda el cambio, la auditoría y los checkpoints en una misma transacción. `ADMIN`, `SUPERVISOR` y `AUDITOR` disponen de la vista paginada `/audit`.
 
+El detalle de proceso permite registrar un porcentaje de avance y muestra sus últimos 50 puntos en una gráfica accesible. El valor se persiste en PostgreSQL y, después del commit, se publica como métrica Micrometer y log estructurado. La [guía de medición de negocio](docs/observability/BUSINESS_MEASUREMENT_GUIDE.md) contiene el prompt del componente, el contrato HTTP y la conexión controlada con Dynatrace.
+
 El detalle permite recorrer Producción A, B y C mediante eventos append-only. Los semáforos se calculan a partir del último evento y los umbrales persistidos; no existe una columna mutable de color. Al completar las tres áreas el proceso pasa a `COMPLETED`, mientras que un fallo terminal lo lleva a `FAILED`. El dashboard muestra conteos, resumen por área y los diez eventos más recientes, con actualización cancelable cada cinco segundos.
 
 ## Identidad demo

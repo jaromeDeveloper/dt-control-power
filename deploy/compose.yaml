@@ -15,6 +15,7 @@ services:
       FILE_STORAGE_PATH: /var/lib/dt-control-power/uploads
       JAVA_TOOL_OPTIONS: ${JAVA_TOOL_OPTIONS:--Xms128m -Xmx768m -XX:MaxMetaspaceSize=256m}
       LOGGING_STRUCTURED_FORMAT_CONSOLE: ${LOGGING_STRUCTURED_FORMAT_CONSOLE:-logstash}
+      DYNATRACE_METRICS_ENABLED: ${DYNATRACE_METRICS_ENABLED:-false}
     ports:
       - "127.0.0.1:8080:8080"
     networks:

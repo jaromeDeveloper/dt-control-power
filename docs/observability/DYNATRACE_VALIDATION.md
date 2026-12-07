@@ -11,6 +11,7 @@ La aplicación no crea `traceId`, spans ni métricas manuales. Esto evita duplic
 ## Configuración externalizable
 
 - `LOGGING_STRUCTURED_FORMAT_CONSOLE`: formato estructurado soportado por Spring Boot; valor por defecto `logstash`.
+- `DYNATRACE_METRICS_ENABLED`: activa el registro Dynatrace de Micrometer; por defecto `false` para ejecución local sin OneAgent.
 - La configuración de OneAgent, endpoint Dynatrace, credenciales y tokens pertenece al entorno. No se almacena en este repositorio.
 
 ## Validación controlada en el entorno
@@ -21,5 +22,6 @@ La aplicación no crea `traceId`, spans ni métricas manuales. Esto evita duplic
 4. Confirmar en Dynatrace que la JVM, las peticiones HTTP y PostgreSQL aparecen por instrumentación automática.
 5. Confirmar que los logs ingeridos contienen `requestId` y, sólo si OneAgent los agrega, los identificadores de traza estándar.
 6. Verificar que no se registran cookies, tokens, contraseñas, cuerpos de archivos, valores de negocio modificados ni detalles enviados por usuarios.
+7. Registrar un porcentaje de avance y validar el log `business.measurement_recorded`; después activar el exportador en el host observado y confirmar `control.power.business.process.measurement` conforme a la [guía de medición](BUSINESS_MEASUREMENT_GUIDE.md).
 
 Hasta completar esos pasos, el código se considera preparado para observabilidad, pero la ingestión y correlación Dynatrace permanecen sin confirmar.

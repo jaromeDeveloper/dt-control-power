@@ -5,6 +5,7 @@ import { ProcessStatusLabel } from '../components/atoms/ProcessStatus'
 import { FileDetailsCard } from '../components/molecules/FileDetailsCard'
 import { Timeline } from '../components/molecules/Timeline'
 import { BusinessRecordPanel } from '../components/organisms/BusinessRecordPanel'
+import { ProcessMeasurementPanel } from '../components/organisms/ProcessMeasurementPanel'
 import { AreaOperationsPanel } from '../components/organisms/AreaOperationsPanel'
 import type { Checkpoint, ProcessDetail } from '../types/processes'
 import { formatUtcDate } from '../utils/format'
@@ -156,6 +157,7 @@ function ProcessDetailLoader({ processId }: { processId: string }) {
         processId={state.process.processId}
         onUpdated={() => setTimelineRefresh((value) => value + 1)}
       />
+      <ProcessMeasurementPanel processId={state.process.processId} />
       <Timeline checkpoints={state.timeline} />
     </main>
   )

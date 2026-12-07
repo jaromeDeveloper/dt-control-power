@@ -462,6 +462,73 @@ h2 {
   gap: 0.85rem;
 }
 
+.measurement-form {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) auto;
+  align-items: end;
+  gap: 0.8rem;
+  margin-bottom: 1.25rem;
+}
+
+.measurement-form .field-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.measurement-chart {
+  margin: 0;
+}
+
+.measurement-chart figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.75rem;
+}
+
+.measurement-chart figcaption strong {
+  color: var(--accent-soft);
+  font-size: 1.8rem;
+}
+
+.measurement-chart figcaption span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.measurement-chart svg {
+  display: block;
+  width: 100%;
+  min-height: 12rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: #0b1527;
+}
+
+.chart-grid-line {
+  stroke: #26364d;
+  stroke-width: 1;
+}
+
+.chart-axis-label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.chart-point {
+  fill: var(--surface-strong);
+  stroke: var(--accent-soft);
+  stroke-width: 3;
+}
+
 .record-actions,
 .audit-filter {
   display: flex;
@@ -957,8 +1024,13 @@ h2 {
   }
 
   .record-actions,
-  .audit-filter {
+  .audit-filter,
+  .measurement-form {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .measurement-form {
+    display: flex;
   }
 }
